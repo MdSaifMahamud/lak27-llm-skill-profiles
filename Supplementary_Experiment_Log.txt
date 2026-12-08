@@ -1,0 +1,722 @@
+==================================================================================================== 
+SUPPLEMENTARY MATERIAL: COMPLETE EXPERIMENT LOG
+Can LLMs Reproduce CDM-Like Programming Skill Profiles?
+CDM (DINA / G-DINA) reference vs. GPT-5.5, Claude Opus 5, Gemini 3.6 (5 runs each)
+==================================================================================================== 
+Contents
+  S1. Computational environment
+  S2. Part A console log: CDM reference profile (main_CDM_analysis.R)
+  S3. Part B console log: LLM vs CDM comparison (LLM_CDM_Comparison_Analysis.R)
+  S4. Additional result tables (read from the saved output files)
+Logs in S2 and S3 are reproduced verbatim; only the absolute local path was replaced by <project_root>.
+
+====================================================================================================
+S1. COMPUTATIONAL ENVIRONMENT
+====================================================================================================
+R version 4.3.3 (2024-02-29) 
+Platform: x86_64-pc-linux-gnu 
+  CDM      8.3.14
+  ggplot2  4.0.3
+  boot     1.3.30
+Bootstrap: 2000 student-level resamples, set.seed(2026)
+Mastery threshold for categorical agreement: 50%
+LLM profile aggregation: cell-wise median of 5 independent runs
+
+====================================================================================================
+S2. PART A CONSOLE LOG: CDM REFERENCE PROFILE  (Rscript main_CDM_analysis.R)
+====================================================================================================
+============================================
+MULTI-CONTEST DINA / G-DINA ANALYSIS STARTED
+============================================
+Working directory: <project_root> 
+Q-matrix file: ./Q-Matrix.csv 
+Contests: 7 
+Output folder: ./Outputs 
+Per-model time limit: none 
+
+STEP 1: Loading data
+  Q-matrix: 64 problems x 12 skills
+
+STEP 2-3: Aligning data and fitting CDMs per contest
+
+--------------------------------------------
+Contest-1 
+--------------------------------------------
+  Note: using './Contest-1/ Contest_1_Response_Matrix_01.csv' for './Contest-1/Contest_1_Response_Matrix_01.csv'
+  Loaded: 39 students x 14 problems (missing rate 0.4341 )
+  Skills not assessed in this contest: S9_Array_Handling, S10_Sorting, S11_Algorithm_Implementation, S12_Performance_Optimization 
+  Model-fitting data: 39 students, 14 problems, 8 skills ( 256 latent classes )
+  Fitting DINA model ...
+  DINA completed in 1.7 s (iterations: 173, converged: TRUE)
+  Fitting G-DINA model ...
+  G-DINA completed in 7.1 s (iterations: 600, converged: TRUE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_1_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_1_GDINA_Masteries.csv 
+  Running Wald test on G-DINA...
+  Wald test not available: system is computationally singular: reciprocal condition number = 1.13871e-16 
+
+--------------------------------------------
+Contest-2 
+--------------------------------------------
+  Loaded: 65 students x 5 problems (missing rate 0.08 )
+  Skills not assessed in this contest: S7_String_Handling, S9_Array_Handling, S10_Sorting, S12_Performance_Optimization 
+  Model-fitting data: 65 students, 5 problems, 8 skills ( 256 latent classes )
+  Fitting DINA model ...
+  DINA completed in 0.3 s (iterations: 23, converged: TRUE)
+  Fitting G-DINA model ...
+  G-DINA completed in 5 s (iterations: 403, converged: TRUE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_2_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_2_GDINA_Masteries.csv 
+  Running Wald test on G-DINA...
+  Saved: ./Outputs/Model_Selection/Contest_2_GDINA_Wald_Test.csv 
+
+--------------------------------------------
+Contest-3 
+--------------------------------------------
+  Loaded: 39 students x 5 problems (missing rate 0.4308 )
+  Skills not assessed in this contest: S10_Sorting, S12_Performance_Optimization 
+  Removing 1 students with all NA responses: user_32 
+  Model-fitting data: 38 students, 5 problems, 10 skills ( 1024 latent classes )
+  Fitting DINA model ...
+  DINA completed in 5.6 s (iterations: 156, converged: TRUE)
+  Fitting G-DINA model ...
+  G-DINA completed in 162 s (iterations: 1000, converged: FALSE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_3_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_3_GDINA_Masteries.csv 
+  Wald test skipped (G-DINA did not fit, did not converge, or has no standard errors)
+
+--------------------------------------------
+Contest-4 
+--------------------------------------------
+  Loaded: 56 students x 6 problems (missing rate 0.2679 )
+  Skills not assessed in this contest: S7_String_Handling, S9_Array_Handling, S10_Sorting, S12_Performance_Optimization 
+  Removing 1 students with all NA responses: user_58 
+  Model-fitting data: 55 students, 6 problems, 8 skills ( 256 latent classes )
+  Fitting DINA model ...
+  DINA completed in 1.7 s (iterations: 161, converged: TRUE)
+  Fitting G-DINA model ...
+  G-DINA completed in 23.7 s (iterations: 1000, converged: FALSE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_4_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_4_GDINA_Masteries.csv 
+  Wald test skipped (G-DINA did not fit, did not converge, or has no standard errors)
+
+--------------------------------------------
+Contest-5 
+--------------------------------------------
+  Loaded: 23 students x 12 problems (missing rate 0.4601 )
+  Skills not assessed in this contest: S7_String_Handling 
+  Removing 2 students with all NA responses: user_65, user_7 
+  Model-fitting data: 21 students, 12 problems, 11 skills ( 2048 latent classes )
+  Max skills per item: 10 (> 9 ) -> G-DINA standard errors skipped; Wald test not available
+  Fitting DINA model ...
+  DINA completed in 11.5 s (iterations: 20, converged: TRUE)
+  Fitting G-DINA model (standard errors skipped)...
+  G-DINA completed in 429.2 s (iterations: 1000, converged: FALSE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_5_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_5_GDINA_Masteries.csv 
+  Wald test skipped (G-DINA did not fit, did not converge, or has no standard errors)
+
+--------------------------------------------
+Contest-6 
+--------------------------------------------
+  Loaded: 44 students x 10 problems (missing rate 0.0659 )
+  Skills not assessed in this contest: S10_Sorting, S12_Performance_Optimization 
+  Model-fitting data: 44 students, 10 problems, 10 skills ( 1024 latent classes )
+  Fitting DINA model ...
+  DINA completed in 8.1 s (iterations: 134, converged: TRUE)
+  Fitting G-DINA model ...
+  G-DINA completed in 125.1 s (iterations: 1000, converged: FALSE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_6_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_6_GDINA_Masteries.csv 
+  Wald test skipped (G-DINA did not fit, did not converge, or has no standard errors)
+
+--------------------------------------------
+Contest-7 
+--------------------------------------------
+  Loaded: 40 students x 12 problems (missing rate 0.3 )
+  Model-fitting data: 40 students, 12 problems, 12 skills ( 4096 latent classes )
+  Max skills per item: 11 (> 9 ) -> G-DINA standard errors skipped; Wald test not available
+  Fitting DINA model ...
+  DINA completed in 53.2 s (iterations: 52, converged: TRUE)
+  Fitting G-DINA model (standard errors skipped)...
+  G-DINA completed in 879.3 s (iterations: 1000, converged: FALSE)
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_7_DINA_Masteries.csv 
+  Saved: ./Outputs/Contest_Level_Masteries/Contest_7_GDINA_Masteries.csv 
+  Wald test skipped (G-DINA did not fit, did not converge, or has no standard errors)
+
+There were 27 warnings (use warnings() to see them)
+STEP 4: Model selection
+  Contest-1: DINA (Majority of AIC/BIC/CAIC (3/3))
+  Contest-2: DINA (Majority of AIC/BIC/CAIC (3/3))
+  Contest-3: DINA (Only converged model (other model did not converge))
+  Contest-4: DINA (Only converged model (other model did not converge))
+  Contest-5: DINA (Only converged model (other model did not converge))
+  Contest-6: DINA (Only converged model (other model did not converge))
+  Contest-7: DINA (Only converged model (other model did not converge))
+  Saved: ./Outputs/Model_Selection/model_comparison.csv 
+  Saved: ./Outputs/Model_Selection/selected_models.csv 
+
+STEP 5: Selecting contest-level masteries
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_1_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_2_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_3_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_4_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_5_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_6_Selected_Masteries.csv ( DINA )
+  Saved: ./Outputs/Selected_Contest_Masteries/Contest_7_Selected_Masteries.csv ( DINA )
+
+STEP 6: Calculating Q-matrix based contest x skill weights
+  Saved: ./Outputs/Weights/contest_skill_weights.csv 
+
+STEP 7: Aggregating final CDM mastery profile
+  Saved: ./Outputs/Final_Master_Profile/Final_CDM_Master_Profile.csv 
+  Saved: ./Outputs/Final_Master_Profile/Aggregation_Contributions_Long.csv 
+
+STEP 8: Calculating evidence strength
+  Saved: ./Outputs/Evidence/Evidence_Strength.csv 
+
+STEP 9: Generating figures
+  Saved figure 01
+  Saved figure 02
+  Saved figure 03
+  Saved figure 04
+  Saved figure 05
+
+Saved all intermediate R objects: ./Outputs/cdm_analysis_objects.rds 
+
+============================================
+ANALYSIS COMPLETE
+============================================
+Contests processed: 7 of 7 
+Contests used in aggregation: Contest-1, Contest-2, Contest-3, Contest-4, Contest-5, Contest-6, Contest-7 
+Students in final profile: 69 
+
+Model fit summary:
+   Contest  Model    LogLik        AIC        BIC       CAIC Npars Converged  Status
+ Contest-1   DINA -174.3193   478.6387   586.7702   651.7702    65      TRUE Success
+ Contest-1 G-DINA -102.9957  2167.9913  3799.9453  4780.9453   981      TRUE Success
+ Contest-2   DINA -177.3417   448.6833   550.8795   597.8795    47      TRUE Success
+ Contest-2 G-DINA -169.9674  1245.9348  2230.9322  2683.9322   453      TRUE Success
+ Contest-3   DINA  -66.8229   265.6458   373.7265   439.7265    66      TRUE Success
+ Contest-3 G-DINA  -60.1013  3816.2026  6842.4618  8690.4618  1848     FALSE Success
+ Contest-4   DINA -142.0357   382.0714   480.4307   529.4307    49      TRUE Success
+ Contest-4 G-DINA -125.2512  2628.5024  5015.2215  6204.2215  1189     FALSE Success
+ Contest-5   DINA  -48.9001   279.8001   374.8517   465.8517    91      TRUE Success
+ Contest-5 G-DINA  -36.9548 12239.9096 18593.7395 24676.7395  6083     FALSE Success
+ Contest-6   DINA -199.2130   550.4261   686.0245   762.0245    76      TRUE Success
+ Contest-6 G-DINA -138.8622  3941.7243  7210.3597  9042.3597  1832     FALSE Success
+ Contest-7   DINA -140.3763   486.7527   660.7073   763.7073   103      TRUE Success
+ Contest-7 G-DINA  -98.3929 11874.7858 21736.1530 27575.1530  5839     FALSE Success
+
+Selected models:
+   Contest Selected_Model                                    Selection_Reason
+ Contest-1           DINA                      Majority of AIC/BIC/CAIC (3/3)
+ Contest-2           DINA                      Majority of AIC/BIC/CAIC (3/3)
+ Contest-3           DINA Only converged model (other model did not converge)
+ Contest-4           DINA Only converged model (other model did not converge)
+ Contest-5           DINA Only converged model (other model did not converge)
+ Contest-6           DINA Only converged model (other model did not converge)
+ Contest-7           DINA Only converged model (other model did not converge)
+
+Evidence level distribution (student x skill cells):
+
+No Evidence     Limited    Moderate      Strong Very Strong 
+        108         251         225         183          61 
+
+All outputs saved under: ./Outputs 
+
+====================================================================================================
+S3. PART B CONSOLE LOG: LLM vs CDM COMPARISON  (Rscript LLM_CDM_Comparison_Analysis.R)
+====================================================================================================
+============================================
+LLM vs CDM MASTERY COMPARISON STARTED
+============================================
+Working directory: <project_root> 
+CDM reference: ./Outputs/Final_Master_Profile/Final_CDM_Master_Profile.csv 
+LLM results folder: ./LLM_Generated_Result 
+Bootstrap resamples: 2000 
+
+Loading CDM reference profile
+  Students: 69 | Skills: 12 | CDM cells with evidence: 720 of 828 
+  Evidence strength loaded: 828 rows
+
+STEP 8: Loading and processing LLM runs
+  GPT-5.5: 5 runs (Gpt_1.csv, Gpt_2.csv, Gpt_3.csv, Gpt_4.csv, Gpt_5.csv)
+  Claude Opus 5: 5 runs (Claude_1.csv, Claude_2.csv, Claude_3.csv, Claude_4.csv, Claude_5.csv)
+  Gemini 3.6: 5 runs (Gemini_1.csv, Gemini_2.csv, Gemini_3.csv, Gemini_4.csv, Gemini_5.csv)
+
+  Saved: ./Outputs/LLM_Processed/GPT5.5_Final_Master_Profile.csv (median) + Mean/SD/IQR profiles
+  Saved: ./Outputs/LLM_Processed/Claude_Opus5_Final_Master_Profile.csv (median) + Mean/SD/IQR profiles
+  Saved: ./Outputs/LLM_Processed/Gemini_3.6_Final_Master_Profile.csv (median) + Mean/SD/IQR profiles
+  Saved: ./Outputs/LLM_Processed/LLM_Run_Stability.csv 
+  Saved: ./Outputs/LLM_Processed/LLM_Student_Skill_Summary_Long.csv 
+
+STEP 9: CDM vs LLM agreement
+  Saved: ./Outputs/CDM_LLM_Agreement/overall_agreement_results.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/skill_wise_agreement.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/student_profile_agreement.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/bland_altman_statistics.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/categorical_agreement.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/baseline_comparison.csv 
+  Saved: ./Outputs/CDM_LLM_Agreement/cdm_reference_distribution.csv 
+
+STEP 10: LLM model comparison
+  Saved: ./Outputs/LLM_Model_Comparison/LLM_pairwise_agreement.csv 
+  Saved: ./Outputs/LLM_Model_Comparison/LLM_repeatability.csv 
+  Saved: ./Outputs/LLM_Model_Comparison/LLM_run_pairwise_agreement.csv 
+  Saved: ./Outputs/LLM_Model_Comparison/LLM_single_run_vs_CDM.csv 
+  Saved: ./Outputs/LLM_Model_Comparison/LLM_decision_consistency.csv 
+
+BOOTSTRAP: student-level resampling (2000 resamples)
+  Saved: ./Outputs/Bootstrap/bootstrap_CI_results.csv 
+  Saved: ./Outputs/Bootstrap/bootstrap_model_differences.csv 
+
+Generating figures
+  Saved figure: CDM vs LLM scatter
+  Saved figures: Bland-Altman (GPT, Claude, Gemini)
+  Saved figures: pairwise agreement heatmaps (CCC, MAE)
+  Saved figure: skill-wise MAE comparison
+  Saved figure: stability comparison
+  Saved figure: model performance radar
+  Saved figure: mastery distribution curves
+  Saved figure: average skill profile
+  Saved figure: smoothed agreement trend
+  Saved figure: difference distribution
+  Saved figure: single-run variability
+
+Saved all intermediate R objects: ./Outputs/llm_cdm_comparison_objects.rds 
+
+============================================
+LLM vs CDM COMPARISON COMPLETE
+============================================
+
+1) Overall CDM-LLM agreement (cells with CDM evidence):
+         Model   N    MAE   RMSE   Bias   ICC   CCC Pearson Spearman
+       GPT-5.5 720 14.450 18.982  7.024 0.326 0.326   0.380    0.316
+ Claude Opus 5 720 13.178 17.385 -3.730 0.355 0.354   0.380    0.310
+    Gemini 3.6 720 14.582 19.028  8.457 0.277 0.277   0.332    0.409
+
+   95% bootstrap CIs:
+         Model                  CI.MAE               CI.ICC               CI.CCC
+       GPT-5.5 14.450 [12.934, 16.044] 0.326 [0.230, 0.412] 0.326 [0.230, 0.412]
+ Claude Opus 5 13.178 [11.954, 14.414] 0.355 [0.264, 0.429] 0.354 [0.264, 0.429]
+    Gemini 3.6 14.582 [13.027, 16.228] 0.277 [0.187, 0.362] 0.277 [0.187, 0.362]
+
+   Closest to CDM by MAE: Claude Opus 5 | by CCC: Claude Opus 5 
+
+2) Within-LLM repeatability (5 runs):
+         Model N_Runs Average_SD Median_SD Average_IQR Repeatability_ICC Repeatability_ICC_Average_Runs
+       GPT-5.5      5     15.611    17.962      12.911             0.361                          0.739
+ Claude Opus 5      5     18.656    17.936      24.323             0.262                          0.639
+    Gemini 3.6      5      9.203     5.101       8.144             0.524                          0.846
+
+   Most consistent LLM (highest repeatability ICC): Gemini 3.6 
+
+3) Skill-wise agreement (average MAE across LLMs):
+             S1_Syntax_Language_Rules                 S2_Data_Type_Handling                      S8_Loop_Handling                S6_Edge_Case_Awareness                  S4_Output_Formatting 
+                                10.88                                 11.68                                 11.94                                 12.68                                 12.95 
+         S12_Performance_Optimization                     S9_Array_Handling                     S3_Input_Handling S5_Logical_and_Mathematical_Reasoning          S11_Algorithm_Implementation 
+                                13.44                                 13.76                                 13.87                                 14.54                                 16.30 
+                   S7_String_Handling                           S10_Sorting 
+                                20.71                                 23.17 
+   Strongest agreement: S1_Syntax_Language_Rules | Weakest agreement: S10_Sorting 
+
+4) Between-LLM agreement:
+       Model_A       Model_B   N    MAE   RMSE   ICC   CCC Correlation Spearman
+       GPT-5.5 Claude Opus 5 828 13.574 18.097 0.570 0.570       0.673    0.742
+       GPT-5.5    Gemini 3.6 828  3.055  8.394 0.889 0.889       0.893    0.897
+ Claude Opus 5    Gemini 3.6 828 13.826 18.435 0.543 0.543       0.672    0.733
+
+Categorical agreement (Mastered >= 50%), all skills:
+         Model   N Accuracy Cohen_Kappa F1_Score Sensitivity Specificity
+       GPT-5.5 720    0.953       0.084    0.976       0.966       0.167
+ Claude Opus 5 720    0.938       0.216    0.967       0.944       0.583
+    Gemini 3.6 720    0.957       0.040    0.978       0.972       0.083
+
+All outputs saved under: ./Outputs 
+
+====================================================================================================
+S4. ADDITIONAL RESULT TABLES
+====================================================================================================
+Values rounded to 3 decimals. Mastery values are percentages (0-100).
+
+[Part A: CDM]
+
+--- S4.1 Model fit per contest (DINA vs G-DINA)  [Outputs/Model_Selection/model_comparison.csv]
+   Contest  Model   LogLik Deviance       AIC       BIC      CAIC Npars Iter Converged SE_Computed  Status Runtime_Sec Error
+ Contest-1   DINA -174.319  348.639   478.639   586.770   651.770    65  173      TRUE        TRUE Success         2.6    NA
+ Contest-1 G-DINA -102.996  205.991  2167.991  3799.945  4780.945   981  600      TRUE        TRUE Success        10.7    NA
+ Contest-2   DINA -177.342  354.683   448.683   550.880   597.880    47   23      TRUE        TRUE Success         0.4    NA
+ Contest-2 G-DINA -169.967  339.935  1245.935  2230.932  2683.932   453  403      TRUE        TRUE Success         6.4    NA
+ Contest-3   DINA  -66.823  133.646   265.646   373.726   439.726    66  156      TRUE        TRUE Success         7.5    NA
+ Contest-3 G-DINA  -60.101  120.203  3816.203  6842.462  8690.462  1848 1000     FALSE        TRUE Success       193.6    NA
+ Contest-4   DINA -142.036  284.071   382.071   480.431   529.431    49  161      TRUE        TRUE Success         2.5    NA
+ Contest-4 G-DINA -125.251  250.502  2628.502  5015.222  6204.222  1189 1000     FALSE        TRUE Success        28.7    NA
+ Contest-5   DINA  -48.900   97.800   279.800   374.852   465.852    91   20      TRUE        TRUE Success        11.8    NA
+ Contest-5 G-DINA  -36.955   73.910 12239.910 18593.739 24676.739  6083 1000     FALSE       FALSE Success       429.3    NA
+ Contest-6   DINA -199.213  398.426   550.426   686.024   762.024    76  134      TRUE        TRUE Success         9.3    NA
+ Contest-6 G-DINA -138.862  277.724  3941.724  7210.360  9042.360  1832 1000     FALSE        TRUE Success       127.5    NA
+ Contest-7   DINA -140.376  280.753   486.753   660.707   763.707   103   52      TRUE        TRUE Success        49.7    NA
+ Contest-7 G-DINA  -98.393  196.786 11874.786 21736.153 27575.153  5839 1000     FALSE       FALSE Success       893.1    NA
+
+
+--- S4.2 Likelihood-ratio tests (DINA nested in G-DINA)  [Outputs/Model_Selection/likelihood_ratio_tests.csv]
+   Contest    Chi2   df p_value
+ Contest-1 142.647  916       1
+ Contest-2  14.748  406       1
+ Contest-3  13.443 1782       1
+ Contest-4  33.569 1140       1
+ Contest-5  23.891 5992       1
+ Contest-6 120.702 1756       1
+ Contest-7  83.967 5736       1
+
+
+--- S4.3 Selected model per contest  [Outputs/Model_Selection/selected_models.csv]
+   Contest Selected_Model Best_AIC Best_BIC Best_CAIC  Criterion_Votes LRT_p_value Wald_Items_Tested Wald_Items_Rejecting_DINA                                    Selection_Reason
+ Contest-1           DINA     DINA     DINA      DINA DINA:3; G-DINA:0           1                NA                        NA                      Majority of AIC/BIC/CAIC (3/3)
+ Contest-2           DINA     DINA     DINA      DINA DINA:3; G-DINA:0           1                 5                         4                      Majority of AIC/BIC/CAIC (3/3)
+ Contest-3           DINA     DINA     DINA      DINA             <NA>           1                NA                        NA Only converged model (other model did not converge)
+ Contest-4           DINA     DINA     DINA      DINA             <NA>           1                NA                        NA Only converged model (other model did not converge)
+ Contest-5           DINA     DINA     DINA      DINA             <NA>           1                NA                        NA Only converged model (other model did not converge)
+ Contest-6           DINA     DINA     DINA      DINA             <NA>           1                NA                        NA Only converged model (other model did not converge)
+ Contest-7           DINA     DINA     DINA      DINA             <NA>           1                NA                        NA Only converged model (other model did not converge)
+
+
+--- S4.4 G-DINA Wald test, Contest-2 (only contest where available)  [Outputs/Model_Selection/Contest_2_GDINA_Wald_Test.csv]
+   Contest item NAttr      DINA_X2 DINA_df DINA_p DINA_sig DINA_RMSEA DINA_wgtdist DINA_uwgtdist      DINO_X2 DINO_df DINO_p DINO_sig DINO_RMSEA DINO_wgtdist DINO_uwgtdist       ACDM_X2 ACDM_df
+ Contest-2  p31     5 1.531539e+03      30  0.000       **      0.884        0.109         0.115 1.475825e+03      30      0       **      0.868        0.118         0.125  1.698492e+03      26
+ Contest-2  p32     5 4.437870e+02      30  0.000       **      0.464        0.184         0.169 4.247770e+02      30      0       **      0.453        0.188         0.172  4.967600e+01      26
+ Contest-2  p33     5 1.575646e+12      30  0.000       **  28646.972        0.087         0.067 2.422475e+09      30      0       **   1123.257        0.062         0.063 -6.236871e+08      26
+ Contest-2  p34     6 3.296700e+01      62  0.999               0.000        0.107         0.092 3.068100e+01      62      1               0.000        0.107         0.092  2.255800e+01      57
+ Contest-2  p35     8 5.856382e+03     254  0.000       **      0.587        0.072         0.073 4.604340e+02     254      0       **      0.113        0.072         0.073  6.360327e+03     247
+ ACDM_p ACDM_sig ACDM_RMSEA ACDM_wgtdist ACDM_uwgtdist
+  0.000       **      1.003        0.064         0.061
+  0.003       **      0.119        0.148         0.137
+  1.000               0.000        0.091         0.078
+  1.000               0.000        0.098         0.090
+  0.000       **      0.622        0.056         0.062
+
+
+--- S4.5 Q-matrix based contest x skill weights  [Outputs/Weights/contest_skill_weights.csv]
+   Contest                                 Skill Number_of_Problems Weight
+ Contest-1              S1_Syntax_Language_Rules                 14  0.180
+ Contest-1                 S2_Data_Type_Handling                 14  0.197
+ Contest-1                     S3_Input_Handling                 13  0.175
+ Contest-1                  S4_Output_Formatting                 10  0.157
+ Contest-1 S5_Logical_and_Mathematical_Reasoning                 13  0.176
+ Contest-1                S6_Edge_Case_Awareness                  5  0.135
+ Contest-1                    S7_String_Handling                  4  0.312
+ Contest-1                      S8_Loop_Handling                  7  0.152
+ Contest-1                     S9_Array_Handling                  0  0.000
+ Contest-1                           S10_Sorting                  0  0.000
+ Contest-1          S11_Algorithm_Implementation                  0  0.000
+ Contest-1          S12_Performance_Optimization                  0  0.000
+ Contest-2              S1_Syntax_Language_Rules                  5  0.108
+ Contest-2                 S2_Data_Type_Handling                  5  0.118
+ Contest-2                     S3_Input_Handling                  5  0.108
+ Contest-2                  S4_Output_Formatting                  5  0.111
+ Contest-2 S5_Logical_and_Mathematical_Reasoning                  5  0.109
+ Contest-2                S6_Edge_Case_Awareness                  2  0.085
+ Contest-2                    S7_String_Handling                  0  0.000
+ Contest-2                      S8_Loop_Handling                  1  0.057
+ Contest-2                     S9_Array_Handling                  0  0.000
+ Contest-2                           S10_Sorting                  0  0.000
+ Contest-2          S11_Algorithm_Implementation                  1  0.085
+ Contest-2          S12_Performance_Optimization                  0  0.000
+ Contest-3              S1_Syntax_Language_Rules                  5  0.108
+ Contest-3                 S2_Data_Type_Handling                  5  0.118
+ Contest-3                     S3_Input_Handling                  5  0.108
+ Contest-3                  S4_Output_Formatting                  5  0.111
+ Contest-3 S5_Logical_and_Mathematical_Reasoning                  5  0.109
+ Contest-3                S6_Edge_Case_Awareness                  3  0.105
+ Contest-3                    S7_String_Handling                  1  0.156
+ Contest-3                      S8_Loop_Handling                  5  0.128
+ Contest-3                     S9_Array_Handling                  4  0.211
+ Contest-3                           S10_Sorting                  0  0.000
+ Contest-3          S11_Algorithm_Implementation                  3  0.148
+ Contest-3          S12_Performance_Optimization                  0  0.000
+ Contest-4              S1_Syntax_Language_Rules                  6  0.118
+ Contest-4                 S2_Data_Type_Handling                  6  0.129
+ Contest-4                     S3_Input_Handling                  6  0.119
+ Contest-4                  S4_Output_Formatting                  6  0.121
+ Contest-4 S5_Logical_and_Mathematical_Reasoning                  6  0.120
+ Contest-4                S6_Edge_Case_Awareness                  4  0.121
+ Contest-4                    S7_String_Handling                  0  0.000
+ Contest-4                      S8_Loop_Handling                  5  0.128
+ Contest-4                     S9_Array_Handling                  0  0.000
+ Contest-4                           S10_Sorting                  0  0.000
+ Contest-4          S11_Algorithm_Implementation                  6  0.209
+ Contest-4          S12_Performance_Optimization                  0  0.000
+ Contest-5              S1_Syntax_Language_Rules                 12  0.167
+ Contest-5                 S2_Data_Type_Handling                  3  0.091
+ Contest-5                     S3_Input_Handling                 12  0.168
+ Contest-5                  S4_Output_Formatting                 12  0.172
+ Contest-5 S5_Logical_and_Mathematical_Reasoning                 12  0.169
+ Contest-5                S6_Edge_Case_Awareness                 12  0.209
+ Contest-5                    S7_String_Handling                  0  0.000
+ Contest-5                      S8_Loop_Handling                 12  0.199
+ Contest-5                     S9_Array_Handling                 12  0.366
+ Contest-5                           S10_Sorting                  1  0.500
+ Contest-5          S11_Algorithm_Implementation                 11  0.283
+ Contest-5          S12_Performance_Optimization                  5  0.564
+ Contest-6              S1_Syntax_Language_Rules                 10  0.152
+ Contest-6                 S2_Data_Type_Handling                 10  0.166
+ Contest-6                     S3_Input_Handling                 10  0.153
+ Contest-6                  S4_Output_Formatting                 10  0.157
+ Contest-6 S5_Logical_and_Mathematical_Reasoning                  9  0.147
+ Contest-6                S6_Edge_Case_Awareness                  5  0.135
+ Contest-6                    S7_String_Handling                  2  0.220
+ Contest-6                      S8_Loop_Handling                  8  0.162
+ Contest-6                     S9_Array_Handling                  4  0.211
+ Contest-6                           S10_Sorting                  0  0.000
+ Contest-6          S11_Algorithm_Implementation                  1  0.085
+ Contest-6          S12_Performance_Optimization                  0  0.000
+ Contest-7              S1_Syntax_Language_Rules                 12  0.167
+ Contest-7                 S2_Data_Type_Handling                 12  0.182
+ Contest-7                     S3_Input_Handling                 12  0.168
+ Contest-7                  S4_Output_Formatting                 12  0.172
+ Contest-7 S5_Logical_and_Mathematical_Reasoning                 12  0.169
+ Contest-7                S6_Edge_Case_Awareness                 12  0.209
+ Contest-7                    S7_String_Handling                  4  0.312
+ Contest-7                      S8_Loop_Handling                  9  0.172
+ Contest-7                     S9_Array_Handling                  4  0.211
+ Contest-7                           S10_Sorting                  1  0.500
+ Contest-7          S11_Algorithm_Implementation                  5  0.191
+ Contest-7          S12_Performance_Optimization                  3  0.436
+
+
+--- S4.6 Skill-wise average CDM mastery  [Outputs/Final_Master_Profile/Skill_Wise_Average_Mastery.csv]
+                                 Skill Avg_Mastery SD_Mastery Students_With_Evidence
+              S1_Syntax_Language_Rules       87.60       8.96                     69
+                 S2_Data_Type_Handling       87.56       8.97                     69
+                     S3_Input_Handling       84.35       9.38                     69
+                  S4_Output_Formatting       84.94       9.67                     69
+ S5_Logical_and_Mathematical_Reasoning       87.31       9.10                     69
+                S6_Edge_Case_Awareness       82.71      10.68                     69
+                    S7_String_Handling       74.12      22.93                     53
+                      S8_Loop_Handling       85.36      13.91                     66
+                     S9_Array_Handling       86.83      11.88                     54
+                           S10_Sorting       66.63      10.16                     25
+          S11_Algorithm_Implementation       82.04      10.16                     65
+          S12_Performance_Optimization       97.31       5.13                     43
+
+
+--- S4.7 Distribution of CDM reference values (cells with evidence)  [Outputs/CDM_LLM_Agreement/cdm_reference_distribution.csv]
+   N  Mean Median   SD    Q1    Q3 Percent_At_Least_90 N_Below_50
+ 720 84.63  88.09 12.8 78.97 92.92               41.39         12
+
+
+[Part B: LLM vs CDM]
+
+--- S4.8 Overall CDM-LLM agreement  [Outputs/CDM_LLM_Agreement/overall_agreement_results.csv]
+         Model   N    MAE   RMSE   Bias   ICC   CCC Pearson Spearman
+       GPT-5.5 720 14.450 18.982  7.024 0.326 0.326   0.380    0.316
+ Claude Opus 5 720 13.178 17.385 -3.730 0.355 0.354   0.380    0.310
+    Gemini 3.6 720 14.582 19.028  8.457 0.277 0.277   0.332    0.409
+
+
+--- S4.9 Baseline comparison (simple predictors vs LLMs)  [Outputs/CDM_LLM_Agreement/baseline_comparison.csv]
+              Predictor     Type   N    MAE    Bias   CCC Cohen_Kappa
+        Constant (100%) Baseline 720 15.372  15.372 0.000       0.000
+ Constant (DINA median) Baseline 720  9.013   3.457 0.000       0.000
+          Response rate Baseline 720 25.860 -22.487 0.173       0.062
+                GPT-5.5      LLM 720 14.450   7.024 0.326       0.084
+          Claude Opus 5      LLM 720 13.178  -3.730 0.354       0.216
+             Gemini 3.6      LLM 720 14.582   8.457 0.277       0.040
+
+
+--- S4.10 Bland-Altman statistics  [Outputs/CDM_LLM_Agreement/bland_altman_statistics.csv]
+         Model   N Mean_Bias SD_Difference Lower_LoA Upper_LoA Percent_Within_LoA
+       GPT-5.5 720     7.024        17.646   -27.563    41.612             93.194
+ Claude Opus 5 720    -3.730        16.992   -37.033    29.574             95.556
+    Gemini 3.6 720     8.457        17.057   -24.975    41.888             93.611
+
+
+--- S4.11 Skill-wise CDM-LLM agreement  [Outputs/CDM_LLM_Agreement/skill_wise_agreement.csv]
+                                 Skill         Model  N    MAE   RMSE    Bias    ICC    CCC Pearson Spearman
+              S1_Syntax_Language_Rules       GPT-5.5 69 12.396 15.257  12.396  0.000  0.000      NA       NA
+              S1_Syntax_Language_Rules Claude Opus 5 69  7.949 10.181   5.538  0.349  0.346   0.441    0.456
+              S1_Syntax_Language_Rules    Gemini 3.6 69 12.296 15.115  12.287  0.007  0.007   0.330    0.469
+                 S2_Data_Type_Handling       GPT-5.5 69 11.834 17.215   5.114  0.195  0.193   0.245    0.579
+                 S2_Data_Type_Handling Claude Opus 5 69 11.554 16.595  -6.454  0.325  0.322   0.435    0.520
+                 S2_Data_Type_Handling    Gemini 3.6 69 11.657 16.355   8.173  0.136  0.135   0.183    0.546
+                     S3_Input_Handling       GPT-5.5 69 15.651 18.210  15.651  0.000  0.000      NA       NA
+                     S3_Input_Handling Claude Opus 5 69 10.416 13.149   9.761  0.189  0.187   0.386    0.371
+                     S3_Input_Handling    Gemini 3.6 69 15.552 18.084  15.543  0.004  0.004   0.245    0.329
+                  S4_Output_Formatting       GPT-5.5 69 15.059 17.858  15.059  0.000  0.000      NA       NA
+                  S4_Output_Formatting Claude Opus 5 69  8.817 10.826   6.116  0.428  0.425   0.523    0.549
+                  S4_Output_Formatting    Gemini 3.6 69 14.960 17.686  14.948  0.009  0.009   0.524    0.504
+ S5_Logical_and_Mathematical_Reasoning       GPT-5.5 69 14.434 19.878  -1.344  0.340  0.336   0.490    0.573
+ S5_Logical_and_Mathematical_Reasoning Claude Opus 5 69 14.023 19.550  -5.906  0.329  0.326   0.482    0.461
+ S5_Logical_and_Mathematical_Reasoning    Gemini 3.6 69 15.158 20.911  -0.490  0.311  0.308   0.459    0.558
+                S6_Edge_Case_Awareness       GPT-5.5 69 13.896 16.044   8.959  0.329  0.326   0.426    0.462
+                S6_Edge_Case_Awareness Claude Opus 5 69 10.264 13.877  -0.363  0.346  0.343   0.353    0.398
+                S6_Edge_Case_Awareness    Gemini 3.6 69 13.878 15.859   9.746  0.313  0.310   0.425    0.442
+                    S7_String_Handling       GPT-5.5 53 20.824 27.098   2.737  0.455  0.450   0.464    0.378
+                    S7_String_Handling Claude Opus 5 53 21.314 25.718 -16.058  0.370  0.366   0.512    0.548
+                    S7_String_Handling    Gemini 3.6 53 19.981 25.482   9.981  0.382  0.378   0.419    0.342
+                      S8_Loop_Handling       GPT-5.5 66 11.436 14.586   8.640  0.485  0.481   0.594    0.536
+                      S8_Loop_Handling Claude Opus 5 66 10.693 14.548  -6.686  0.540  0.536   0.596    0.412
+                      S8_Loop_Handling    Gemini 3.6 66 13.690 19.146   7.539  0.367  0.363   0.418    0.494
+                     S9_Array_Handling       GPT-5.5 54 13.380 18.016   2.581  0.307  0.303   0.334    0.265
+                     S9_Array_Handling Claude Opus 5 54 14.772 17.618  -8.353  0.273  0.269   0.330    0.341
+                     S9_Array_Handling    Gemini 3.6 54 13.127 17.558   3.591  0.320  0.316   0.350    0.287
+                           S10_Sorting       GPT-5.5 25 26.048 33.339   3.330  0.035  0.034   0.061    0.344
+                           S10_Sorting Claude Opus 5 25 15.249 18.482  11.066 -0.006 -0.006  -0.010    0.316
+                           S10_Sorting    Gemini 3.6 25 28.227 33.646   8.928 -0.010 -0.010  -0.018    0.295
+          S11_Algorithm_Implementation       GPT-5.5 65 15.704 17.881   8.613  0.205  0.203   0.269    0.186
+          S11_Algorithm_Implementation Claude Opus 5 65 17.791 22.011 -13.064  0.109  0.107   0.176    0.021
+          S11_Algorithm_Implementation    Gemini 3.6 65 15.402 17.355  11.135  0.197  0.195   0.296    0.192
+          S12_Performance_Optimization       GPT-5.5 43  9.431 18.006  -6.808  0.176  0.173   0.374    0.240
+          S12_Performance_Optimization Claude Opus 5 43 22.540 24.568 -22.540  0.080  0.078   0.458    0.390
+          S12_Performance_Optimization    Gemini 3.6 43  8.350 16.456  -5.416  0.200  0.196   0.389    0.254
+
+
+--- S4.12 Categorical agreement (Mastered >= 50%)  [Outputs/CDM_LLM_Agreement/categorical_agreement.csv]
+         Model                                 Skill   N  TP FP FN TN Accuracy Cohen_Kappa F1_Score Sensitivity Specificity Precision
+       GPT-5.5                                   All 720 684 10 24  2    0.953       0.084    0.976       0.966       0.167     0.986
+       GPT-5.5              S1_Syntax_Language_Rules  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+       GPT-5.5                 S2_Data_Type_Handling  69  66  0  3  0    0.957       0.000    0.978       0.957          NA     1.000
+       GPT-5.5                     S3_Input_Handling  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+       GPT-5.5                  S4_Output_Formatting  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+       GPT-5.5 S5_Logical_and_Mathematical_Reasoning  69  60  0  9  0    0.870       0.000    0.930       0.870          NA     1.000
+       GPT-5.5                S6_Edge_Case_Awareness  69  68  1  0  0    0.986       0.000    0.993       1.000       0.000     0.986
+       GPT-5.5                    S7_String_Handling  53  41  4  6  2    0.811       0.180    0.891       0.872       0.333     0.911
+       GPT-5.5                      S8_Loop_Handling  66  62  2  2  0    0.939      -0.031    0.969       0.969       0.000     0.969
+       GPT-5.5                     S9_Array_Handling  54  54  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+       GPT-5.5                           S10_Sorting  25  20  1  4  0    0.800      -0.068    0.889       0.833       0.000     0.952
+       GPT-5.5          S11_Algorithm_Implementation  65  63  2  0  0    0.969       0.000    0.984       1.000       0.000     0.969
+       GPT-5.5          S12_Performance_Optimization  43  43  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+ Claude Opus 5                                   All 720 668  5 40  7    0.938       0.216    0.967       0.944       0.583     0.993
+ Claude Opus 5              S1_Syntax_Language_Rules  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+ Claude Opus 5                 S2_Data_Type_Handling  69  65  0  4  0    0.942       0.000    0.970       0.942          NA     1.000
+ Claude Opus 5                     S3_Input_Handling  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+ Claude Opus 5                  S4_Output_Formatting  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+ Claude Opus 5 S5_Logical_and_Mathematical_Reasoning  69  57  0 12  0    0.826       0.000    0.905       0.826          NA     1.000
+ Claude Opus 5                S6_Edge_Case_Awareness  69  68  1  0  0    0.986       0.000    0.993       1.000       0.000     0.986
+ Claude Opus 5                    S7_String_Handling  53  36  2 11  4    0.755       0.262    0.847       0.766       0.667     0.947
+ Claude Opus 5                      S8_Loop_Handling  66  62  1  2  1    0.955       0.377    0.976       0.969       0.500     0.984
+ Claude Opus 5                     S9_Array_Handling  54  54  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+ Claude Opus 5                           S10_Sorting  25  24  1  0  0    0.960       0.000    0.980       1.000       0.000     0.960
+ Claude Opus 5          S11_Algorithm_Implementation  65  53  0 10  2    0.846       0.246    0.914       0.841       1.000     1.000
+ Claude Opus 5          S12_Performance_Optimization  43  42  0  1  0    0.977       0.000    0.988       0.977          NA     1.000
+    Gemini 3.6                                   All 720 688 11 20  1    0.957       0.040    0.978       0.972       0.083     0.984
+    Gemini 3.6              S1_Syntax_Language_Rules  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+    Gemini 3.6                 S2_Data_Type_Handling  69  68  0  1  0    0.986       0.000    0.993       0.986          NA     1.000
+    Gemini 3.6                     S3_Input_Handling  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+    Gemini 3.6                  S4_Output_Formatting  69  69  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+    Gemini 3.6 S5_Logical_and_Mathematical_Reasoning  69  59  0 10  0    0.855       0.000    0.922       0.855          NA     1.000
+    Gemini 3.6                S6_Edge_Case_Awareness  69  68  1  0  0    0.986       0.000    0.993       1.000       0.000     0.986
+    Gemini 3.6                    S7_String_Handling  53  44  5  3  1    0.849       0.120    0.917       0.936       0.167     0.898
+    Gemini 3.6                      S8_Loop_Handling  66  62  2  2  0    0.939      -0.031    0.969       0.969       0.000     0.969
+    Gemini 3.6                     S9_Array_Handling  54  54  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+    Gemini 3.6                           S10_Sorting  25  20  1  4  0    0.800      -0.068    0.889       0.833       0.000     0.952
+    Gemini 3.6          S11_Algorithm_Implementation  65  63  2  0  0    0.969       0.000    0.984       1.000       0.000     0.969
+    Gemini 3.6          S12_Performance_Optimization  43  43  0  0  0    1.000          NA    1.000       1.000          NA     1.000
+
+
+--- S4.13 Bootstrap 95% CIs  [Outputs/Bootstrap/bootstrap_CI_results.csv]
+         Model Metric Estimate Boot_SE CI_Lower_95 CI_Upper_95 N_Boot
+       GPT-5.5    MAE   14.450   0.780      12.934      16.044   2000
+       GPT-5.5    ICC    0.326   0.047       0.230       0.412   2000
+       GPT-5.5    CCC    0.326   0.047       0.230       0.412   2000
+ Claude Opus 5    MAE   13.178   0.628      11.954      14.414   2000
+ Claude Opus 5    ICC    0.355   0.043       0.264       0.429   2000
+ Claude Opus 5    CCC    0.354   0.043       0.264       0.429   2000
+    Gemini 3.6    MAE   14.582   0.798      13.027      16.228   2000
+    Gemini 3.6    ICC    0.277   0.046       0.187       0.362   2000
+    Gemini 3.6    CCC    0.277   0.046       0.187       0.362   2000
+
+
+--- S4.14 Bootstrap differences between LLMs  [Outputs/Bootstrap/bootstrap_model_differences.csv]
+       Model_A       Model_B Metric Difference_A_minus_B CI_Lower_95 CI_Upper_95 CI_Excludes_Zero
+       GPT-5.5 Claude Opus 5    MAE                1.272      -0.005       2.488            FALSE
+       GPT-5.5 Claude Opus 5    ICC               -0.028      -0.098       0.047            FALSE
+       GPT-5.5 Claude Opus 5    CCC               -0.028      -0.098       0.047            FALSE
+       GPT-5.5    Gemini 3.6    MAE               -0.132      -0.611       0.384            FALSE
+       GPT-5.5    Gemini 3.6    ICC                0.049       0.010       0.094             TRUE
+       GPT-5.5    Gemini 3.6    CCC                0.049       0.010       0.094             TRUE
+ Claude Opus 5    Gemini 3.6    MAE               -1.403      -2.700      -0.030             TRUE
+ Claude Opus 5    Gemini 3.6    ICC                0.078       0.000       0.144            FALSE
+ Claude Opus 5    Gemini 3.6    CCC                0.078       0.000       0.144            FALSE
+
+
+--- S4.15 Within-LLM repeatability  [Outputs/LLM_Model_Comparison/LLM_repeatability.csv]
+         Model N_Runs Average_SD Median_SD Average_IQR Repeatability_ICC Repeatability_ICC_Average_Runs
+       GPT-5.5      5     15.611    17.962      12.911             0.361                          0.739
+ Claude Opus 5      5     18.656    17.936      24.323             0.262                          0.639
+    Gemini 3.6      5      9.203     5.101       8.144             0.524                          0.846
+
+
+--- S4.16 Mastery decision changes across runs  [Outputs/LLM_Model_Comparison/LLM_decision_consistency.csv]
+         Model Percent_Cells_Decision_Changes Percent_Cells_Decision_Changes_CDM_Evidence
+       GPT-5.5                         31.280                                      30.833
+ Claude Opus 5                         33.937                                      34.306
+    Gemini 3.6                         10.145                                      10.694
+
+
+--- S4.17 Single-run vs CDM agreement  [Outputs/LLM_Model_Comparison/LLM_single_run_vs_CDM.csv]
+         Model            Run   N    MAE    Bias   CCC Percent_Exactly_100
+       GPT-5.5          Run 1 720 14.730   7.146 0.313              60.833
+       GPT-5.5          Run 2 720 14.720   7.045 0.317              60.694
+       GPT-5.5          Run 3 720 15.570   9.960 0.230              77.917
+       GPT-5.5          Run 4 720 22.360 -16.633 0.212               5.694
+       GPT-5.5          Run 5 720 17.254  -3.899 0.283              34.167
+       GPT-5.5 Median of runs 720 14.450   7.024 0.326              60.694
+ Claude Opus 5          Run 1 720 12.131   2.154 0.364               0.000
+ Claude Opus 5          Run 2 720 23.852 -21.503 0.176               0.000
+ Claude Opus 5          Run 3 720 27.331 -26.906 0.127               0.000
+ Claude Opus 5          Run 4 720 15.353   8.336 0.233              57.639
+ Claude Opus 5          Run 5 720 15.864  -3.102 0.260              17.500
+ Claude Opus 5 Median of runs 720 13.178  -3.730 0.354               0.000
+    Gemini 3.6          Run 1 720 15.718   8.101 0.237              65.417
+    Gemini 3.6          Run 2 720 14.140   7.594 0.335              61.389
+    Gemini 3.6          Run 3 720 15.652   8.145 0.226              54.861
+    Gemini 3.6          Run 4 720 12.851   4.055 0.344               0.000
+    Gemini 3.6          Run 5 720 11.143   4.668 0.137               0.000
+    Gemini 3.6 Median of runs 720 14.582   8.457 0.277              52.222
+
+
+--- S4.18 Pairwise agreement between runs of the same LLM  [Outputs/LLM_Model_Comparison/LLM_run_pairwise_agreement.csv]
+         Model Run_A Run_B   N    MAE   ICC   CCC Pearson
+       GPT-5.5     1     2 828  0.198 1.000 1.000   1.000
+       GPT-5.5     1     3 828  6.318 0.650 0.650   0.658
+       GPT-5.5     1     4 828 26.581 0.214 0.214   0.365
+       GPT-5.5     1     5 828 16.583 0.349 0.349   0.413
+       GPT-5.5     2     3 828  6.447 0.643 0.643   0.652
+       GPT-5.5     2     4 828 26.523 0.216 0.216   0.365
+       GPT-5.5     2     5 828 16.496 0.355 0.354   0.418
+       GPT-5.5     3     4 828 29.333 0.159 0.159   0.305
+       GPT-5.5     3     5 828 18.947 0.225 0.224   0.288
+       GPT-5.5     4     5 828 20.512 0.410 0.409   0.470
+ Claude Opus 5     1     2 828 23.241 0.206 0.206   0.355
+ Claude Opus 5     1     3 828 28.459 0.151 0.151   0.465
+ Claude Opus 5     1     4 828 12.859 0.403 0.403   0.436
+ Claude Opus 5     1     5 828 11.958 0.610 0.610   0.655
+ Claude Opus 5     2     3 828 11.903 0.522 0.521   0.636
+ Claude Opus 5     2     4 828 30.387 0.152 0.152   0.336
+ Claude Opus 5     2     5 828 23.222 0.309 0.309   0.415
+ Claude Opus 5     3     4 828 35.819 0.109 0.108   0.443
+ Claude Opus 5     3     5 828 27.460 0.218 0.218   0.493
+ Claude Opus 5     4     5 828 15.662 0.351 0.350   0.422
+    Gemini 3.6     1     2 828  3.694 0.884 0.884   0.888
+    Gemini 3.6     1     3 828  0.970 0.977 0.977   0.978
+    Gemini 3.6     1     4 828 13.196 0.461 0.460   0.492
+    Gemini 3.6     1     5 828 13.710 0.208 0.208   0.234
+    Gemini 3.6     2     3 828  3.282 0.908 0.908   0.910
+    Gemini 3.6     2     4 828 13.592 0.430 0.430   0.467
+    Gemini 3.6     2     5 828 12.620 0.265 0.265   0.287
+    Gemini 3.6     3     4 828 13.426 0.430 0.430   0.463
+    Gemini 3.6     3     5 828 13.354 0.212 0.212   0.235
+    Gemini 3.6     4     5 828 13.317 0.283 0.282   0.339
+
+
+--- S4.19 Pairwise agreement between LLMs  [Outputs/LLM_Model_Comparison/LLM_pairwise_agreement.csv]
+       Model_A       Model_B   N    MAE   RMSE   ICC   CCC Correlation Spearman
+       GPT-5.5 Claude Opus 5 828 13.574 18.097 0.570 0.570       0.673    0.742
+       GPT-5.5    Gemini 3.6 828  3.055  8.394 0.889 0.889       0.893    0.897
+ Claude Opus 5    Gemini 3.6 828 13.826 18.436 0.543 0.543       0.672    0.733
+
+====================================================================================================
+END OF LOG
+====================================================================================================
